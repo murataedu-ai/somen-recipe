@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大矢知そうめん アレンジレシピ集</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      font-size: 16px; line-height: 1.7;
+      color: #1a1a1a; background: #f5f4f0;
+    }
+
+    /* ===== ヘッダー ===== */
+    .site-header {
+      background: #fff; border-bottom: 0.5px solid #ddd;
+      padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 1rem;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo-placeholder {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: #e1f5ee; display: flex; align-items: center; justify-content: center;
+      color: #0f6e56; font-size: 20px; flex-shrink: 0;
+    }
+    .site-title { font-size: 16px; font-weight: 500; }
+    .site-subtitle { font-size: 12px; color: #888; }
+
+    /* ===== ナビゲーション ===== */
+    .page-nav {
+      background: #fff; border-bottom: 0.5px solid #eee;
+      padding: 0 1.5rem; display: flex; gap: 0;
+    }
+    .page-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; padding: 0.65rem 1rem;
+      color: #666; text-decoration: none;
+      border-bottom: 2px solid transparent;
+    }
+    .page-nav a:hover { color: #1a1a1a; }
+    .page-nav a.active { color: #0f6e56; border-bottom-color: #0f6e56; font-weight: 500; }
+
+    /* ===== レイアウト ===== */
+    .container { max-width: 980px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+    /* ===== ヒーロー ===== */
+    .hero {
+      background: #fff; border: 0.5px solid #ddd; border-radius: 12px;
+      padding: 1.75rem 1.5rem; margin-bottom: 1.5rem; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block; background: #e1f5ee; color: #0f6e56;
+      font-size: 12px; padding: 4px 14px; border-radius: 8px; margin-bottom: 0.75rem;
+    }
+    .hero h1 { font-size: 22px; font-weight: 500; margin-bottom: 0.4rem; }
+    .hero p { font-size: 14px; color: #666; }
+
+    /* ===== 情報カード ===== */
+    .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 2rem; }
+    .info-card { background: #eee; border-radius: 8px; padding: 0.875rem 1rem; }
+    .info-card .label { font-size: 12px; color: #666; margin-bottom: 4px; }
+    .info-card .value { font-size: 15px; font-weight: 500; }
+
+    /* ===== セクション見出し ===== */
+    .section-heading {
+      font-size: 18px; font-weight: 500; margin-bottom: 0.4rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-desc { font-size: 13px; color: #888; margin-bottom: 1.25rem; }
+
+    /* ============================================================
+       SECTION 1: レシピサイト検索
+    ============================================================ */
+    .search-panel {
+      background: #fff; border: 0.5px solid #ddd; border-radius: 12px;
+      padding: 1.25rem 1.5rem; margin-bottom: 2rem;
+    }
+
+    /* フィルターチップ */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+    .chip {
+      font-family: inherit; font-size: 12px;
+      padding: 4px 12px; border-radius: 999px;
+      border: 0.5px solid #bbb; background: #fff;
+      cursor: pointer; color: #555;
+    }
+    .chip:hover { border-color: #888; }
+    .chip.on { background: #e1f5ee; color: #0f6e56; border-color: #0f6e56; }
+    .chip.on-blue { background: #e6f1fb; color: #185fa5; border-color: #185fa5; }
+    .chip.on-amber { background: #faeeda; color: #854f0b; border-color: #ba7517; }
+    .chip.on-pink { background: #fbeaf0; color: #993556; border-color: #d4537e; }
+    .chip.on-purple { background: #eeedfe; color: #534ab7; border-color: #7f77dd; }
+
+    /* 検索ボックス */
+    .search-row { display: flex; gap: 8px; margin-bottom: 1rem; }
+    .search-row input {
+      flex: 1; font-family: inherit; font-size: 15px;
+      padding: 10px 14px; border: 0.5px solid #ccc; border-radius: 8px;
+      background: #fff; outline: none;
+    }
+    .search-row input:focus { border-color: #0f6e56; }
+    .btn-search {
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      padding: 10px 20px; border-radius: 8px;
+      border: none; background: #0f6e56; color: #fff; cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-search:hover { background: #085041; }
+
+    /* サジェストチップ */
+    .suggest-label { font-size: 12px; color: #aaa; margin-bottom: 6px; }
+    .suggest-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .suggest-chip {
+      font-family: inherit; font-size: 12px;
+      padding: 4px 12px; border-radius: 999px;
+      border: 0.5px solid #ddd; background: #f9f9f9;
+      cursor: pointer; color: #555;
+    }
+    .suggest-chip:hover { background: #f0f0f0; }
+
+    /* 検索結果エリア */
+    .search-results { margin-top: 1.25rem; display: none; }
+    .search-results.show { display: block; }
+    .result-heading {
+      font-size: 13px; color: #666; margin-bottom: 0.875rem;
+      padding-bottom: 0.5rem; border-bottom: 0.5px solid #eee;
+    }
+    .result-heading strong { color: #1a1a1a; }
+    .site-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+    .site-result-card {
+      display: flex; flex-direction: column; align-items: flex-start;
+      padding: 0.875rem 1rem; border-radius: 10px;
+      border: 0.5px solid #ddd; background: #fff;
+      text-decoration: none; color: inherit;
+      transition: border-color 0.1s;
+    }
+    .site-result-card:hover { border-color: #aaa; background: #fafafa; }
+    .site-result-card .site-name {
+      font-size: 13px; font-weight: 500; margin-bottom: 3px;
+    }
+    .site-result-card .site-note { font-size: 12px; color: #999; }
+    .site-result-card .site-icon {
+      font-size: 22px; margin-bottom: 6px;
+    }
+    .s-cookpad  { border-left: 3px solid #e8784a; }
+    .s-nadia    { border-left: 3px solid #c06ac0; }
+    .s-kurashiru{ border-left: 3px solid #20a0a0; }
+    .s-rakuten  { border-left: 3px solid #cc0000; }
+    .s-delish   { border-left: 3px solid #e8a020; }
+
+    /* ============================================================
+       SECTION 2: アレンジレシピ一覧（アイデアギャラリー）
+    ============================================================ */
+    .gallery-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+
+    .idea-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 2rem;
+    }
+    .idea-card {
+      background: #fff; border: 0.5px solid #ddd; border-radius: 12px;
+      overflow: hidden;
+    }
+    .idea-card-bar {
+      height: 6px; width: 100%;
+    }
+    .bar-japanese { background: #5dcaa5; }
+    .bar-western  { background: #85b7eb; }
+    .bar-chinese  { background: #ef9f27; }
+    .bar-salad    { background: #ed93b1; }
+    .idea-card-body { padding: 0.875rem 1rem; }
+    .idea-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .itag {
+      font-size: 10px; padding: 2px 8px; border-radius: 999px;
+    }
+    .itag-japanese { background: #e1f5ee; color: #0f6e56; }
+    .itag-western  { background: #e6f1fb; color: #185fa5; }
+    .itag-chinese  { background: #faeeda; color: #854f0b; }
+    .itag-salad    { background: #fbeaf0; color: #993556; }
+    .itag-hot  { background: #fcebeb; color: #a32d2d; }
+    .itag-cold { background: #dceeff; color: #0a4a8a; }
+    .itag-eco     { background: #eaf3de; color: #3b6d11; }
+    .itag-toddler { background: #faeeda; color: #633806; }
+    .itag-elderly { background: #eeedfe; color: #534ab7; }
+    .idea-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+    .idea-card .idea-desc { font-size: 12px; color: #777; line-height: 1.5; margin-bottom: 8px; }
+    .idea-card .idea-meta { font-size: 11px; color: #bbb; display: flex; gap: 8px; }
+
+    /* ===== ポイントボックス ===== */
+    .point-box { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 2rem; }
+    .point-box ul { list-style: none; }
+    .point-box li {
+      font-size: 14px; padding: 7px 0; border-bottom: 0.5px solid #eee;
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.6;
+    }
+    .point-box li:last-child { border-bottom: none; }
+    .point-box li i { color: #0f6e56; margin-top: 3px; flex-shrink: 0; }
+
+    /* ===== フッター ===== */
+    .site-footer {
+      text-align: center; font-size: 12px; color: #aaa;
+      padding: 1.5rem; border-top: 0.5px solid #ddd; background: #fff;
+    }
+
+    /* ===== 印刷 ===== */
+    @media print {
+      .site-header { position: static; }
+      .page-nav, .search-panel, .gallery-filters { display: none; }
+      .idea-grid { grid-template-columns: repeat(3, 1fr); }
+      .idea-card { break-inside: avoid; border: 1px solid #ccc; }
+    }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 600px) {
+      .search-row { flex-direction: column; }
+      .site-results { grid-template-columns: repeat(2, 1fr); }
+      .idea-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header class="site-header">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <!-- 学校ロゴ: <img src="school_logo.png" alt="学校ロゴ" width="40" height="40"> -->
+    <div class="logo-placeholder" aria-hidden="true"><i class="ti ti-school"></i></div>
+    <div>
+      <div class="site-title">大矢知そうめん アレンジレシピ集</div>
+      <div class="site-subtitle">小学校家庭科 — 四日市市の名産を知ろう</div>
+    </div>
+  </div>
+</header>
+
+<!-- ページナビ -->
+<nav class="page-nav" aria-label="ページ内ナビゲーション">
+  <a href="#search" class="active" id="nav-search"><i class="ti ti-search"></i> レシピを検索する</a>
+  <a href="#gallery" id="nav-gallery"><i class="ti ti-layout-grid"></i> アレンジアイデア一覧</a>
+  <a href="#points" id="nav-points"><i class="ti ti-bulb"></i> 授業活用ポイント</a>
+</nav>
+
+<main class="container">
+
+  <!-- ヒーロー -->
+  <section class="hero">
+    <span class="hero-badge"><i class="ti ti-map-pin" aria-hidden="true"></i> 四日市市 大矢知</span>
+    <h1>大矢知そうめん アレンジレシピ集</h1>
+    <p>三重県四日市市の名産・大矢知手延べそうめんを使ったアレンジを探してみよう</p>
+  </section>
+
+  <!-- 情報カード -->
+  <div class="info-row">
+    <div class="info-card">
+      <div class="label"><i class="ti ti-history"></i> 歴史</div>
+      <div class="value">300年以上の伝統</div>
+    </div>
+    <div class="info-card">
+      <div class="label"><i class="ti ti-award"></i> 特徴</div>
+      <div class="value">手延べ製法・強いコシ</div>
+    </div>
+    <div class="info-card">
+      <div class="label"><i class="ti ti-building-store"></i> 産地</div>
+      <div class="value">四日市市大矢知地区</div>
+    </div>
+    <div class="info-card">
+      <div class="label"><i class="ti ti-tools-kitchen-2"></i> アイデア数</div>
+      <div class="value">20 品</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION 1: レシピサイト検索
+  ============================================================ -->
+  <section id="search" style="scroll-margin-top: 100px;">
+    <div class="section-heading"><i class="ti ti-search"></i> レシピサイトで検索する</div>
+    <p class="section-desc">食べたい料理や使いたい食材のキーワードを入力すると、各レシピサイトの検索結果ページを一覧で開けます。</p>
+
+    <div class="search-panel">
+
+      <!-- 条件チップ -->
+      <div style="font-size:12px;color:#aaa;margin-bottom:6px;">条件を選んで自動入力（クリックで切り替え）</div>
+      <div class="chip-group">
+        <span class="chip" data-word="温かい" onclick="toggleChip(this)">🌡 温かい</span>
+        <span class="chip" data-word="冷たい" onclick="toggleChip(this)">❄ 冷たい</span>
+        <span class="chip" data-word="和風" onclick="toggleChip(this)">🍵 和風</span>
+        <span class="chip" data-word="洋風" onclick="toggleChip(this)">🍝 洋風</span>
+        <span class="chip" data-word="中華風" onclick="toggleChip(this)">🥢 中華風</span>
+        <span class="chip" data-word="サラダ" onclick="toggleChip(this)">🥗 サラダ</span>
+        <span class="chip" data-word="幼児向け" onclick="toggleChip(this)">👶 幼児向け</span>
+        <span class="chip" data-word="高齢者向け" onclick="toggleChip(this)">🧓 高齢者向け</span>
+        <span class="chip" data-word="フードロス" onclick="toggleChip(this)">🌱 フードロス削減</span>
+        <span class="chip" data-word="簡単" onclick="toggleChip(this)">⚡ 簡単</span>
+      </div>
+
+      <!-- 検索ボックス -->
+      <div class="search-row">
+        <input type="text" id="mainSearch" placeholder="例：そうめん チャンプルー　／　そうめん 温かい 和風" />
+        <button class="btn-search" onclick="doSearch()">
+          <i class="ti ti-search"></i> 検索
+        </button>
+      </div>
+
+      <!-- サジェスト -->
+      <div class="suggest-label">よく使われる検索ワード</div>
+      <div class="suggest-row">
+        <button class="suggest-chip" onclick="setSearch('そうめん チャンプルー')">そうめん チャンプルー</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん グラタン')">そうめん グラタン</button>
+        <button class="suggest-chip" onclick="setSearch('にゅうめん')">にゅうめん</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん サラダ')">そうめん サラダ</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん 担々麺')">そうめん 担々麺</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん スープ 洋風')">そうめん スープ 洋風</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん ピザ')">そうめん ピザ</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん カルボナーラ')">そうめん カルボナーラ</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん 幼児向け')">そうめん 幼児向け</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん 高齢者 やわらか')">そうめん 高齢者 やわらか</button>
+        <button class="suggest-chip" onclick="setSearch('そうめん 残り野菜')">そうめん 残り野菜</button>
+        <button class="suggest-chip" onclick="setSearch('冷やしそうめん アレンジ')">冷やしそうめん アレンジ</button>
+      </div>
+
+      <!-- 検索結果 -->
+      <div class="search-results" id="searchResults">
+        <div class="result-heading">
+          「<strong id="resultKeyword"></strong>」の検索結果を各サイトで開く
+        </div>
+        <div class="site-results" id="siteResultsGrid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: アレンジアイデア一覧
+  ============================================================ -->
+  <section id="gallery" style="scroll-margin-top: 100px;">
+    <div class="section-heading"><i class="ti ti-layout-grid"></i> アレンジアイデア一覧</div>
+    <p class="section-desc">そうめんのアレンジのアイデアを眺めてみよう。気になったものは上の検索で詳しいレシピを探してみてください。</p>
+
+    <!-- ギャラリーフィルター -->
+    <div class="gallery-filters">
+      <button class="chip on" data-gf="all" onclick="gFilter('all',this)">すべて</button>
+      <button class="chip" data-gf="japanese" onclick="gFilter('japanese',this)">和風</button>
+      <button class="chip" data-gf="western" onclick="gFilter('western',this)">洋風</button>
+      <button class="chip" data-gf="chinese" onclick="gFilter('chinese',this)">中華風</button>
+      <button class="chip" data-gf="salad" onclick="gFilter('salad',this)">サラダ</button>
+      <button class="chip" data-gf="hot" onclick="gFilter('hot',this)">🌡 温かい</button>
+      <button class="chip" data-gf="cold" onclick="gFilter('cold',this)">❄ 冷たい</button>
+      <button class="chip" data-gf="eco" onclick="gFilter('eco',this)">🌱 環境◎</button>
+      <button class="chip" data-gf="toddler" onclick="gFilter('toddler',this)">👶 幼児向け</button>
+      <button class="chip" data-gf="elderly" onclick="gFilter('elderly',this)">🧓 高齢者向け</button>
+    </div>
+
+    <div class="idea-grid" id="ideaGrid">
+
+      <!-- ===== カードテンプレート =====
+           写真を自分で追加する場合:
+           <img class="idea-card-img" src="自分の写真.jpg" alt="料理名">
+           フリー素材を使う場合:
+           <img class="idea-card-img" src="https://images.unsplash.com/photo-XXXX?w=400&q=80" alt="料理名">
+      -->
+
+      <div class="idea-card" data-cat="japanese" data-temp="hot" data-eco="true" data-toddler="true" data-elderly="true">
+        <div class="idea-card-bar bar-japanese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-japanese">和風</span>
+            <span class="itag itag-hot">温かい</span>
+            <span class="itag itag-eco">環境◎</span>
+            <span class="itag itag-toddler">幼児向け</span>
+            <span class="itag itag-elderly">高齢者向け</span>
+          </div>
+          <h3>にゅうめん</h3>
+          <p class="idea-desc">温かいだし汁でいただく伝統的アレンジ。やさしい味で幼児・高齢者にも◎</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 15分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="japanese" data-temp="cold" data-eco="false" data-toddler="true" data-elderly="true">
+        <div class="idea-card-bar bar-japanese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-japanese">和風</span>
+            <span class="itag itag-cold">冷たい</span>
+            <span class="itag itag-toddler">幼児向け</span>
+            <span class="itag itag-elderly">高齢者向け</span>
+          </div>
+          <h3>冷やし梅しそそうめん</h3>
+          <p class="idea-desc">梅干しと大葉のさっぱりアレンジ。夏の暑い日に最適。消化にもよい。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 10分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="japanese" data-temp="hot" data-eco="true" data-toddler="true" data-elderly="false">
+        <div class="idea-card-bar bar-japanese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-japanese">和風</span>
+            <span class="itag itag-hot">温かい</span>
+            <span class="itag itag-eco">環境◎</span>
+            <span class="itag itag-toddler">幼児向け</span>
+          </div>
+          <h3>具だくさんそうめん味噌汁</h3>
+          <p class="idea-desc">残り野菜を使い切る汁物。食品ロス削減を実践しながら作れる。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 15分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="japanese" data-temp="hot" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-japanese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-japanese">和風</span>
+            <span class="itag itag-hot">温かい</span>
+          </div>
+          <h3>そうめんの卵とじ</h3>
+          <p class="idea-desc">だし汁で煮たそうめんを卵でとじたやさしい味。卵の火の通し方が学べる。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 15分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="japanese" data-temp="hot" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-japanese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-japanese">和風</span>
+            <span class="itag itag-hot">温かい</span>
+          </div>
+          <h3>そうめんお好み焼き風</h3>
+          <p class="idea-desc">そうめんを生地に混ぜて焼いた変わり種。ソース・マヨ・かつお節で仕上げ。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 25分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="japanese" data-temp="cold" data-eco="false" data-toddler="true" data-elderly="true">
+        <div class="idea-card-bar bar-japanese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-japanese">和風</span>
+            <span class="itag itag-cold">冷たい</span>
+            <span class="itag itag-toddler">幼児向け</span>
+            <span class="itag itag-elderly">高齢者向け</span>
+          </div>
+          <h3>豆乳ごまだれ冷やしそうめん</h3>
+          <p class="idea-desc">豆乳とねりごまのまろやかなたれ。刺激が少なく食べやすい。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 10分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="western" data-temp="hot" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-western"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-western">洋風</span>
+            <span class="itag itag-hot">温かい</span>
+          </div>
+          <h3>トマトスープそうめん</h3>
+          <p class="idea-desc">コンソメ×トマトジュースのスープにそうめんを入れたパスタ風。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 20分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="western" data-temp="hot" data-eco="false" data-toddler="true" data-elderly="true">
+        <div class="idea-card-bar bar-western"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-western">洋風</span>
+            <span class="itag itag-hot">温かい</span>
+            <span class="itag itag-toddler">幼児向け</span>
+            <span class="itag itag-elderly">高齢者向け</span>
+          </div>
+          <h3>そうめんグラタン</h3>
+          <p class="idea-desc">パスタの代わりにそうめんを使ったグラタン。チーズとろとろで食べやすい。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 30分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="western" data-temp="hot" data-eco="false" data-toddler="true" data-elderly="false">
+        <div class="idea-card-bar bar-western"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-western">洋風</span>
+            <span class="itag itag-hot">温かい</span>
+            <span class="itag itag-toddler">幼児向け</span>
+          </div>
+          <h3>そうめんカルボナーラ風</h3>
+          <p class="idea-desc">卵とチーズで作るクリーミーなカルボナーラ風。パスタとの違いを比べよう。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 20分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="western" data-temp="hot" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-western"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-western">洋風</span>
+            <span class="itag itag-hot">温かい</span>
+          </div>
+          <h3>そうめんペペロンチーノ風</h3>
+          <p class="idea-desc">にんにくとオリーブオイルのシンプルなイタリア風。香りの出し方を学べる。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 15分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="western" data-temp="hot" data-eco="true" data-toddler="true" data-elderly="true">
+        <div class="idea-card-bar bar-western"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-western">洋風</span>
+            <span class="itag itag-hot">温かい</span>
+            <span class="itag itag-eco">環境◎</span>
+            <span class="itag itag-toddler">幼児向け</span>
+            <span class="itag itag-elderly">高齢者向け</span>
+          </div>
+          <h3>残り野菜のそうめんスープ</h3>
+          <p class="idea-desc">冷蔵庫の野菜を使い切るスープ。フードロス削減の実践に最適。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 20分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="western" data-temp="hot" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-western"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-western">洋風</span>
+            <span class="itag itag-hot">温かい</span>
+          </div>
+          <h3>そうめんピザ</h3>
+          <p class="idea-desc">そうめんを生地にしたフライパンピザ。トッピングを自由にアレンジできる。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 30分</span><span><i class="ti ti-star"></i> むずかしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="western" data-temp="hot" data-eco="false" data-toddler="true" data-elderly="true">
+        <div class="idea-card-bar bar-western"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-western">洋風</span>
+            <span class="itag itag-hot">温かい</span>
+            <span class="itag itag-toddler">幼児向け</span>
+            <span class="itag itag-elderly">高齢者向け</span>
+          </div>
+          <h3>そうめんでフォー風スープ</h3>
+          <p class="idea-desc">鶏がらスープでアジアン風。世界の料理文化を学べる一品。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 20分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="chinese" data-temp="hot" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-chinese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-chinese">中華風</span>
+            <span class="itag itag-hot">温かい</span>
+          </div>
+          <h3>そうめんチャンプルー</h3>
+          <p class="idea-desc">沖縄料理風に炒めたアレンジ。卵・ハム・もやしで栄養バランスも◎</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 15分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="chinese" data-temp="cold" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-chinese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-chinese">中華風</span>
+            <span class="itag itag-cold">冷たい</span>
+          </div>
+          <h3>冷やし中華風そうめん</h3>
+          <p class="idea-desc">ごまだれや酢じょうゆで中華風に仕上げ。盛り付けの工夫も学べる。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 20分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="chinese" data-temp="cold" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-chinese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-chinese">中華風</span>
+            <span class="itag itag-cold">冷たい</span>
+          </div>
+          <h3>そうめんビビン麺風</h3>
+          <p class="idea-desc">コチュジャンとごまのピリ辛ダレで和えた韓国風アレンジ。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 15分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="chinese" data-temp="hot" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-chinese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-chinese">中華風</span>
+            <span class="itag itag-hot">温かい</span>
+          </div>
+          <h3>そうめん担々麺風</h3>
+          <p class="idea-desc">ねりごまとラー油でコクのある担々麺風。スパイスを組み合わせる上級アレンジ。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 25分</span><span><i class="ti ti-star"></i> むずかしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="chinese" data-temp="cold" data-eco="false" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-chinese"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-chinese">中華風</span>
+            <span class="itag itag-cold">冷たい</span>
+          </div>
+          <h3>そうめんのキムチ和え</h3>
+          <p class="idea-desc">キムチとごま油で和えるだけの簡単アレンジ。発酵食品の働きも学べる。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 10分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="salad" data-temp="cold" data-eco="false" data-toddler="true" data-elderly="false">
+        <div class="idea-card-bar bar-salad"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-salad">サラダ</span>
+            <span class="itag itag-cold">冷たい</span>
+            <span class="itag itag-toddler">幼児向け</span>
+          </div>
+          <h3>和風そうめんサラダ</h3>
+          <p class="idea-desc">きゅうり・トマト・ちくわとめんつゆで和えるだけ。包丁の練習にも。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 10分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="salad" data-temp="cold" data-eco="true" data-toddler="false" data-elderly="false">
+        <div class="idea-card-bar bar-salad"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-salad">サラダ</span>
+            <span class="itag itag-cold">冷たい</span>
+            <span class="itag itag-eco">環境◎</span>
+          </div>
+          <h3>アボカドとそうめんのサラダ</h3>
+          <p class="idea-desc">アボカドのクリーミーさと手作りドレッシングで洋風サラダに。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 10分</span><span><i class="ti ti-star"></i> やさしい</span></div>
+        </div>
+      </div>
+
+      <div class="idea-card" data-cat="salad" data-temp="cold" data-eco="false" data-toddler="false" data-elderly="true">
+        <div class="idea-card-bar bar-salad"></div>
+        <div class="idea-card-body">
+          <div class="idea-tags">
+            <span class="itag itag-salad">サラダ</span>
+            <span class="itag itag-cold">冷たい</span>
+            <span class="itag itag-elderly">高齢者向け</span>
+          </div>
+          <h3>ツナとおかかのそうめんサラダ</h3>
+          <p class="idea-desc">ツナとかつお節をポン酢で和えたさっぱり系。タンパク質もしっかり摂れる。</p>
+          <div class="idea-meta"><span><i class="ti ti-clock"></i> 15分</span><span><i class="ti ti-star"></i> ふつう</span></div>
+        </div>
+      </div>
+
+    </div><!-- /idea-grid -->
+  </section>
+
+  <!-- 授業活用ポイント -->
+  <section id="points" style="scroll-margin-top: 100px;">
+    <div class="section-heading"><i class="ti ti-bulb"></i> 授業での活用ポイント</div>
+    <p class="section-desc"></p>
+    <div class="point-box">
+      <ul>
+        <li><i class="ti ti-check"></i>「アレンジアイデア一覧」でレシピのバリエーションを眺め、「レシピサイトで検索」で詳しい作り方を調べる、2段階の学習フローが作れます</li>
+        <li><i class="ti ti-check"></i>「温かい/冷たい」で季節に合わせたレシピを提案できます</li>
+        <li><i class="ti ti-check"></i>「環境◎」レシピは食品ロス削減・植物性食材活用など、SDGs学習と連携できます</li>
+        <li><i class="ti ti-check"></i>「幼児向け・高齢者向け」は「家族との関わり」単元と結びつけた調理実践に活用できます</li>
+        <li><i class="ti ti-check"></i>大矢知地区の手延べ製法を社会科・総合的な学習と横断的に扱うことができます</li>
+        <li><i class="ti ti-check"></i>印刷して配布資料としても使えます（ブラウザの印刷機能をご利用ください）</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>大矢知そうめん アレンジレシピ集 — 小学校家庭科 授業用資料</p>
+  <p style="margin-top:4px;">レシピリンクは各外部サイトに帰属します。</p>
+</footer>
+
+<script>
+  /* ===== レシピサイト検索 ===== */
+  const SITES = [
+    { key: 'cookpad',   name: 'クックパッド', icon: '🍳', note: '投稿レシピ多数',   color: '#e8784a', url: q => `https://cookpad.com/search/${encodeURIComponent(q)}` },
+    { key: 'nadia',     name: 'Nadia',        icon: '👩‍🍳', note: 'プロ料理家レシピ', color: '#c06ac0', url: q => `https://oceans-nadia.com/search?q=${encodeURIComponent(q)}` },
+    { key: 'kurashiru', name: 'クラシル',      icon: '📹', note: '動画で分かりやすい', color: '#20a0a0', url: q => `https://www.kurashiru.com/search?query=${encodeURIComponent(q)}` },
+    { key: 'rakuten',   name: '楽天レシピ',    icon: '🛒', note: '食材から検索可',   color: '#cc0000', url: q => `https://recipe.rakuten.co.jp/search/${encodeURIComponent(q)}/` },
+    { key: 'delish',    name: 'DELISH KITCHEN',icon: '🎬', note: '動画レシピ充実',   color: '#e8a020', url: q => `https://delishkitchen.tv/search?query=${encodeURIComponent(q)}` },
+  ];
+
+  const activeChipWords = new Set();
+
+  function toggleChip(el) {
+    const word = el.dataset.word;
+    if (activeChipWords.has(word)) {
+      activeChipWords.delete(word);
+      el.classList.remove('on');
+    } else {
+      activeChipWords.add(word);
+      el.classList.add('on');
+    }
+    rebuildSearchFromChips();
+  }
+
+  function rebuildSearchFromChips() {
+    const base = document.getElementById('mainSearch').value
+      .split(/\s+/).filter(w => !Array.from(activeChipWords).includes(w) && w !== '').join(' ');
+    const chips = Array.from(activeChipWords).join(' ');
+    document.getElementById('mainSearch').value = [base, chips].filter(Boolean).join(' ').trim();
+  }
+
+  function setSearch(val) {
+    document.getElementById('mainSearch').value = val;
+    doSearch();
+  }
+
+  function doSearch() {
+    const raw = document.getElementById('mainSearch').value.trim();
+    if (!raw) return;
+    const q = 'そうめん ' + raw.replace(/そうめん\s*/gi, '');
+    document.getElementById('resultKeyword').textContent = raw;
+
+    const grid = document.getElementById('siteResultsGrid');
+    grid.innerHTML = SITES.map(s => `
+      <a class="site-result-card s-${s.key}" href="${s.url(q)}" target="_blank" rel="noopener">
+        <div class="site-icon">${s.icon}</div>
+        <div class="site-name" style="color:${s.color};">${s.name}</div>
+        <div class="site-note">${s.note}</div>
+      </a>
+    `).join('');
+
+    const results = document.getElementById('searchResults');
+    results.classList.add('show');
+    results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.getElementById('mainSearch').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  /* ===== アイデアギャラリーフィルター ===== */
+  let gCurrent = 'all';
+
+  function gFilter(val, btn) {
+    gCurrent = val;
+    document.querySelectorAll('[data-gf]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+
+    document.querySelectorAll('.idea-card').forEach(card => {
+      let show = false;
+      if (val === 'all')     show = true;
+      else if (val === 'hot' || val === 'cold') show = card.dataset.temp === val;
+      else if (val === 'eco')     show = card.dataset.eco === 'true';
+      else if (val === 'toddler') show = card.dataset.toddler === 'true';
+      else if (val === 'elderly') show = card.dataset.elderly === 'true';
+      else show = card.dataset.cat === val;
+      card.style.display = show ? '' : 'none';
+    });
+  }
+
+  /* ===== ナビハイライト ===== */
+  const sections = ['search','gallery','points'];
+  const navLinks = { search: 'nav-search', gallery: 'nav-gallery', points: 'nav-points' };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        sections.forEach(id => document.getElementById('nav-'+id)?.classList.remove('active'));
+        const link = document.getElementById('nav-' + e.target.id);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+</script>
+</body>
+</html>
